@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>중1 수학: 정비례와 반비례 개념 확인 퀴즈</title>
+  <!-- KaTeX CDN for crisp math rendering -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --bg-color: #f4f7fb;
+      --card-bg: #ffffff;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-light: #eff6ff;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+      --correct-bg: #ecfdf5;
+      --correct-border: #10b981;
+      --correct-text: #065f46;
+      --wrong-bg: #fef2f2;
+      --wrong-border: #ef4444;
+      --wrong-text: #991b1b;
+      --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 16px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 640px;
+      margin: auto 0;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .badge {
+      display: inline-block;
+      background-color: var(--primary-light);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      padding: 24px 20px;
+      border: 1px solid var(--border-color);
+      transition: transform 0.2s ease;
+    }
+
+    @media (min-width: 480px) {
+      .card {
+        padding: 32px 28px;
+      }
+      h1 {
+        font-size: 1.65rem;
+      }
+    }
+
+    /* Progress Bar */
+    .progress-wrapper {
+      margin-bottom: 22px;
+    }
+
+    .progress-info {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 8px;
+      background-color: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background-color: var(--primary);
+      width: 20%;
+      border-radius: 999px;
+      transition: width 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Question */
+    .question-tag {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .question-text {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 20px;
+      word-break: keep-all;
+    }
+
+    /* Options */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background-color: #ffffff;
+      border: 2px solid var(--border-color);
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 0.98rem;
+      color: var(--text-main);
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      transition: all 0.18s ease;
+      font-family: inherit;
+      line-height: 1.5;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background-color: var(--primary-light);
+    }
+
+    .option-btn:active:not(:disabled) {
+      transform: scale(0.99);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-num {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background-color: #f1f5f9;
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+      transition: all 0.18s ease;
+    }
+
+    .option-btn:hover:not(:disabled) .option-num {
+      background-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .option-content {
+      flex: 1;
+      word-break: keep-all;
+    }
+
+    /* Answer States */
+    .option-btn.correct {
+      background-color: var(--correct-bg);
+      border-color: var(--correct-border);
+      color: var(--correct-text);
+      font-weight: 600;
+    }
+
+    .option-btn.correct .option-num {
+      background-color: var(--correct-border);
+      color: #ffffff;
+    }
+
+    .option-btn.wrong {
+      background-color: var(--wrong-bg);
+      border-color: var(--wrong-border);
+      color: var(--wrong-text);
+    }
+
+    .option-btn.wrong .option-num {
+      background-color: var(--wrong-border);
+      color: #ffffff;
+    }
+
+    .option-btn.dimmed {
+      opacity: 0.6;
+    }
+
+    /* Feedback Box */
+    .feedback-box {
+      margin-top: 20px;
+      padding: 16px 18px;
+      border-radius: 14px;
+      font-size: 0.94rem;
+      display: none;
+      animation: fadeIn 0.25s ease;
+      word-break: keep-all;
+    }
+
+    .feedback-box.show {
+      display: block;
+    }
+
+    .feedback-box.correct {
+      background-color: var(--correct-bg);
+      border: 1px solid #a7f3d0;
+      color: var(--correct-text);
+    }
+
+    .feedback-box.wrong {
+      background-color: var(--wrong-bg);
+      border: 1px solid #fecaca;
+      color: var(--wrong-text);
+    }
+
+    .feedback-title {
+      font-weight: 800;
+      font-size: 1rem;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .feedback-detail {
+      color: #1e293b;
+      line-height: 1.55;
+    }
+
+    .correct-answer-note {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(0, 0, 0, 0.12);
+      font-size: 0.9rem;
+      color: #065f46;
+      font-weight: 600;
+    }
+
+    /* Action Buttons */
+    .action-area {
+      margin-top: 22px;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .btn-primary {
+      width: 100%;
+      background-color: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 14px 20px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.18s ease, transform 0.1s ease;
+      font-family: inherit;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.99);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Result Screen */
+    .result-header {
+      text-align: center;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border-color);
+      margin-bottom: 20px;
+    }
+
+    .score-circle {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #2563eb, #3b82f6);
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 14px;
+      box-shadow: 0 10px 20px rgba(37, 99, 235, 0.25);
+    }
+
+    .score-value {
+      font-size: 2rem;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .score-label {
+      font-size: 0.8rem;
+      opacity: 0.9;
+      margin-top: 2px;
+    }
+
+    .result-message {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .result-sub {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .summary-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .summary-item {
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+      background-color: #f8fafc;
+      font-size: 0.9rem;
+    }
+
+    .summary-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .status-badge {
+      font-size: 0.78rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .status-badge.pass {
+      background-color: var(--correct-bg);
+      color: var(--correct-text);
+    }
+
+    .status-badge.fail {
+      background-color: var(--wrong-bg);
+      color: var(--wrong-text);
+    }
+
+    .summary-q {
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      word-break: keep-all;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 18px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="badge">중학교 1학년 수학 · 좌표평면과 그래프</span>
+      <h1>정비례와 반비례 개념 확인 퀴즈</h1>
+      <p class="subtitle">자주 헷갈리는 오개념을 점검하고 개념을 완벽히 다져 보세요!</p>
+    </header>
+
+    <!-- Quiz View -->
+    <main id="quiz-card" class="card">
+      <div class="progress-wrapper">
+        <div class="progress-info">
+          <span id="progress-text">문제 1 / 5</span>
+          <span id="score-live">현재 점수: 0점</span>
+        </div>
+        <div class="progress-bar-bg">
+          <div id="progress-fill" class="progress-bar-fill"></div>
+        </div>
+      </div>
+
+      <div id="question-container">
+        <span id="question-topic" class="question-tag">개념 1 · 실생활 속 정비례 판별</span>
+        <div id="question-text" class="question-text"></div>
+        <div id="options-list" class="options-list"></div>
+      </div>
+
+      <div id="feedback-box" class="feedback-box" role="alert">
+        <div id="feedback-title" class="feedback-title"></div>
+        <div id="feedback-detail" class="feedback-detail"></div>
+        <div id="correct-answer-note" class="correct-answer-note hidden"></div>
+      </div>
+
+      <div id="action-area" class="action-area hidden">
+        <button id="next-btn" class="btn-primary">다음 문제로 이동 →</button>
+      </div>
+    </main>
+
+    <!-- Result View -->
+    <section id="result-card" class="card hidden">
+      <div class="result-header">
+        <div class="score-circle">
+          <span id="final-score" class="score-value">100점</span>
+          <span id="final-count" class="score-label">5 / 5 정답</span>
+        </div>
+        <h2 id="result-message" class="result-message">완벽해요! 개념 마스터!</h2>
+        <p id="result-sub" class="result-sub">정비례와 반비례의 핵심 개념을 정확히 이해하고 있습니다.</p>
+      </div>
+
+      <div id="summary-list" class="summary-list"></div>
+
+      <button id="restart-btn" class="btn-primary">다시 풀기 (보기 순서 섞기)</button>
+    </section>
+
+    <footer>
+      중학교 1학년 수학 학습용 인터랙티브 퀴즈
+    </footer>
+  </div>
+
+  <script>
+    const quizData = [
+      {
+        topic: "개념 1 · 실생활 속 정비례 판별",
+        question: "다음 중 변수 $y$가 $x$에 정비례하는 것은? (단, $x \ne 0$)",
+        options: [
+          {
+            text: "시속 $60\text{ km}$로 달리는 자동차가 $x$시간 동안 이동한 거리 $y\text{ km}$",
+            isCorrect: true,
+            rationale: "이동 거리는 $(\text{속력}) \times (\text{시간})$이므로 $y = 60x$입니다. $y = ax$ ($a \ne 0$) 꼴이므로 $y$는 $x$에 정비례합니다."
+          },
+          {
+            text: "한 변의 길이가 $x\text{ cm}$인 정사각형의 넓이 $y\text{ cm}^2$",
+            isCorrect: false,
+            rationale: "정사각형의 넓이는 $y = x^2$입니다. $x$가 $2$배, $3$배 변할 때 $y$는 $4$배, $9$배 변하므로 정비례($y = ax$)가 아닙니다."
+          },
+          {
+            text: "전체 쪽수가 $200$쪽인 책을 매일 $x$쪽씩 읽을 때 다 읽는 데 걸리는 날수 $y$일",
+            isCorrect: false,
+            rationale: "$x \times y = 200$, 즉 $y = \frac{200}{x}$이므로 정비례가 아니라 반비례 관계입니다."
+          },
+          {
+            text: "현재 $14$살인 학생의 $x$년 후의 나이 $y$살",
+            isCorrect: false,
+            rationale: "관계식은 $y = x + 14$입니다. $x$가 커질 때 $y$도 함께 커지지만, 상수항($+14$)이 더해진 일차식이므로 정비례($y = ax$)가 아닙니다."
+          }
+        ]
+      },
+      {
+        topic: "개념 2 · 정비례와 반비례의 정의",
+        question: "두 변수 $x$, $y$ 사이의 관계에 대한 설명으로 옳은 것은? (단, $a \ne 0$)",
+        options: [
+          {
+            text: "$y$가 $x$에 반비례하면 $x$의 값이 $2$배, $3$배, $4$배로 변할 때 $y$의 값은 $\frac{1}{2}$배, $\frac{1}{3}$배, $\frac{1}{4}$배로 변한다.",
+            isCorrect: true,
+            rationale: "반비례 관계의 정확한 정의입니다. $x$와 $y$의 곱 $xy = a$가 항상 일정하기 때문에 $x$가 $n$배 되면 $y$는 $\frac{1}{n}$배가 됩니다."
+          },
+          {
+            text: "$x$의 값이 증가할 때 $y$의 값도 증가하면 $y$는 $x$에 정비례한다.",
+            isCorrect: false,
+            rationale: "대표적인 오개념입니다! $y = x + 3$이나 $y = x^2$ ($x > 0$)처럼 $x$가 증가할 때 $y$도 증가하지만 정비례가 아닌 관계가 많습니다. 또한 $y = -2x$처럼 $a < 0$인 정비례는 $x$가 증가할 때 $y$가 감소합니다."
+          },
+          {
+            text: "$x$의 값이 증가할 때 $y$의 값이 감소하면 $y$는 $x$에 반비례한다.",
+            isCorrect: false,
+            rationale: "$y = 10 - x$처럼 합이 일정한 경우에도 $x$가 증가하면 $y$가 감소하지만 반비례가 아닙니다. 반비례는 두 변수의 곱($xy = a$)이 일정해야 합니다."
+          },
+          {
+            text: "반비례 관계 $y = \frac{a}{x}$에서 $a$의 값이 클수록 그래프는 원점에 가까워진다.",
+            isCorrect: false,
+            rationale: "$a$의 값이 아니라 $|a|$($a$의 절댓값)가 클수록 원점에서 멀어집니다. 예를 들어 $a = -10$이면 $a = 2$보다 작지만 $|a|$가 크므로 원점에서 더 멀리 떨어져 있습니다."
+          }
+        ]
+      },
+      {
+        topic: "개념 3 · 반비례 그래프의 성질",
+        question: "반비례 관계 $y = \frac{a}{x}$ ($a \ne 0$)의 그래프에 대한 설명으로 옳지 않은 것은?",
+        options: [
+          {
+            text: "$a$의 절댓값이 클수록 그래프는 원점에 더 가까워진다.",
+            isCorrect: true,
+            rationale: "옳지 않은 설명(정답)입니다! $|a|$가 클수록 $x$가 같을 때 $|y|$ 값이 커지므로 그래프는 원점에서 더 멀어집니다."
+          },
+          {
+            text: "원점에 대하여 대칭인 한 쌍의 매끄러운 곡선이다.",
+            isCorrect: false,
+            rationale: "반비례 그래프는 원점 대칭인 한 쌍의 곡선(쌍곡선)으로 옳은 설명입니다."
+          },
+          {
+            text: "$a < 0$이면 그래프는 제$2$사분면과 제$4$사분면을 지난다.",
+            isCorrect: false,
+            rationale: "$a < 0$일 때 $x$와 $y$의 부호가 서로 반대이므로 제$2$사분면($x<0, y>0$)과 제$4$사분면($x>0, y<0$)을 지납니다. 옳은 설명입니다."
+          },
+          {
+            text: "좌표축($x$축, $y$축)과 만나지 않으면서 한없이 가까워진다.",
+            isCorrect: false,
+            rationale: "$x \ne 0$이고 $a \ne 0$이므로 $y$도 $0$이 될 수 없어 $x$축, $y$축과 절대 만나지 않습니다. 옳은 설명입니다."
+          }
+        ]
+      },
+      {
+        topic: "개념 4 · 그래프 위의 점과 미지수 구하기",
+        question: "정비례 관계 $y = -\frac{3}{2}x$의 그래프가 점 $(k, 6)$을 지날 때, 상수 $k$의 값은?",
+        options: [
+          {
+            text: "$-4$",
+            isCorrect: true,
+            rationale: "점 $(k, 6)$을 지나므로 $x = k$, $y = 6$을 대입하면 $6 = -\frac{3}{2}k$입니다. 양변에 $-\frac{2}{3}$을 곱하면 $k = 6 \times \left(-\frac{2}{3}\right) = -4$입니다."
+          },
+          {
+            text: "$-9$",
+            isCorrect: false,
+            rationale: "계산 실수입니다! $x = 6$, $y = k$로 거꾸로 대입하여 $k = -\frac{3}{2} \times 6 = -9$로 계산한 오답입니다. 순서쌍 $(k, 6)$에서 앞이 $x$좌표, 뒤가 $y$좌표입니다."
+          },
+          {
+            text: "$4$",
+            isCorrect: false,
+            rationale: "부호 실수입니다! $6 = -\frac{3}{2}k$를 풀 때 음수 부호를 빠뜨려 $4$로 구한 경우입니다."
+          },
+          {
+            text: "$9$",
+            isCorrect: false,
+            rationale: "$x$좌표와 $y$좌표를 반대로 대입하고 부호까지 놓친 오답입니다."
+          }
+        ]
+      },
+      {
+        topic: "개념 5 · 도형에서의 반비례 관계식 세우기",
+        question: "넓이가 $36\text{ cm}^2$인 직사각형의 가로의 길이를 $x\text{ cm}$, 세로의 길이를 $y\text{ cm}$라 할 때, $x$와 $y$ 사이의 관계식과 $x = 9$일 때의 $y$의 값을 바르게 짝지은 것은?",
+        options: [
+          {
+            text: "$y = \frac{36}{x}$, $y = 4$",
+            isCorrect: true,
+            rationale: "직사각형의 넓이는 $(\text{가로}) \times (\text{세로}) = 36$이므로 $xy = 36$, 즉 $y = \frac{36}{x}$입니다. 여기에 $x = 9$를 대입하면 $y = \frac{36}{9} = 4$입니다."
+          },
+          {
+            text: "$y = 36x$, $y = 324$",
+            isCorrect: false,
+            rationale: "넓이가 일정한 상황을 정비례($y = 36x$)로 잘못 세운 오답입니다. 가로가 길어지면 세로는 짧아져야 하므로 반비례입니다."
+          },
+          {
+            text: "$y = 18 - x$, $y = 9$",
+            isCorrect: false,
+            rationale: "둘레의 길이가 $36\text{ cm}$일 때의 식($2(x+y)=36 \Rightarrow y=18-x$)과 혼동한 오답입니다."
+          },
+          {
+            text: "$y = \frac{x}{36}$, $y = \frac{1}{4}$",
+            isCorrect: false,
+            rationale: "반비례 식을 세울 때 상수와 변수 $x$의 위치(분자·분모)를 뒤바꾼 대표적인 오개념입니다. 반비례는 분모에 $x$가 있어야 합니다."
+          }
+        ]
+      }
+    ];
+
+    let currentQuestions = [];
+    let currentIndex = 0;
+    let score = 0;
+    let userResults = [];
+    let answered = false;
+
+    const elProgressText = document.getElementById("progress-text");
+    const elScoreLive = document.getElementById("score-live");
+    const elProgressFill = document.getElementById("progress-fill");
+    const elQuestionTopic = document.getElementById("question-topic");
+    const elQuestionText = document.getElementById("question-text");
+    const elOptionsList = document.getElementById("options-list");
+    const elFeedbackBox = document.getElementById("feedback-box");
+    const elFeedbackTitle = document.getElementById("feedback-title");
+    const elFeedbackDetail = document.getElementById("feedback-detail");
+    const elCorrectAnswerNote = document.getElementById("correct-answer-note");
+    const elActionArea = document.getElementById("action-area");
+    const elNextBtn = document.getElementById("next-btn");
+    const elQuizCard = document.getElementById("quiz-card");
+    const elResultCard = document.getElementById("result-card");
+    const elFinalScore = document.getElementById("final-score");
+    const elFinalCount = document.getElementById("final-count");
+    const elResultMessage = document.getElementById("result-message");
+    const elResultSub = document.getElementById("result-sub");
+    const elSummaryList = document.getElementById("summary-list");
+    const elRestartBtn = document.getElementById("restart-btn");
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function renderMath(element) {
+      if (window.renderMathInElement) {
+        renderMathInElement(element, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    function initQuiz() {
+      currentQuestions = quizData.map((q) => ({
+        ...q,
+        shuffledOptions: shuffleArray(q.options)
+      }));
+      currentIndex = 0;
+      score = 0;
+      userResults = [];
+      elResultCard.classList.add("hidden");
+      elQuizCard.classList.remove("hidden");
+      loadQuestion();
+    }
+
+    function loadQuestion() {
+      answered = false;
+      const q = currentQuestions[currentIndex];
+      const total = currentQuestions.length;
+
+      elProgressText.textContent = `문제 ${currentIndex + 1} / ${total}`;
+      elScoreLive.textContent = `현재 점수: ${score}점`;
+      elProgressFill.style.width = `${((currentIndex + 1) / total) * 100}%`;
+
+      elQuestionTopic.textContent = q.topic;
+      elQuestionText.innerHTML = q.question;
+
+      elFeedbackBox.className = "feedback-box";
+      elCorrectAnswerNote.classList.add("hidden");
+      elActionArea.classList.add("hidden");
+
+      elOptionsList.innerHTML = "";
+      const labels = ["①", "②", "③", "④"];
+
+      q.shuffledOptions.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn";
+        btn.innerHTML = `
+          <span class="option-num">${labels[idx]}</span>
+          <span class="option-content">${opt.text}</span>
+        `;
+        btn.addEventListener("click", () => handleSelect(idx));
+        elOptionsList.appendChild(btn);
+      });
+
+      elNextBtn.textContent =
+        currentIndex === total - 1 ? "최종 결과 확인하기 🎉" : "다음 문제로 이동 →";
+
+      renderMath(elQuizCard);
+    }
+
+    function handleSelect(selectedIdx) {
+      if (answered) return;
+      answered = true;
+
+      const q = currentQuestions[currentIndex];
+      const selectedOpt = q.shuffledOptions[selectedIdx];
+      const correctOpt = q.shuffledOptions.find((o) => o.isCorrect);
+      const buttons = elOptionsList.querySelectorAll(".option-btn");
+
+      buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        const opt = q.shuffledOptions[idx];
+        if (opt.isCorrect) {
+          btn.classList.add("correct");
+        } else if (idx === selectedIdx) {
+          btn.classList.add("wrong");
+        } else {
+          btn.classList.add("dimmed");
+        }
+      });
+
+      if (selectedOpt.isCorrect) {
+        score += 20;
+        elScoreLive.textContent = `현재 점수: ${score}점`;
+        elFeedbackBox.className = "feedback-box show correct";
+        elFeedbackTitle.innerHTML = "✅ 정답입니다!";
+        elFeedbackDetail.innerHTML = selectedOpt.rationale;
+        elCorrectAnswerNote.classList.add("hidden");
+      } else {
+        elFeedbackBox.className = "feedback-box show wrong";
+        elFeedbackTitle.innerHTML = "❌ 아쉽네요! 오답입니다.";
+        elFeedbackDetail.innerHTML = selectedOpt.rationale;
+        elCorrectAnswerNote.innerHTML = `💡 <strong>정답 해설:</strong> ${correctOpt.rationale}`;
+        elCorrectAnswerNote.classList.remove("hidden");
+      }
+
+      userResults.push({
+        questionNumber: currentIndex + 1,
+        topic: q.topic,
+        question: q.question,
+        isCorrect: selectedOpt.isCorrect
+      });
+
+      elActionArea.classList.remove("hidden");
+      renderMath(elFeedbackBox);
+    }
+
+    function showResults() {
+      elQuizCard.classList.add("hidden");
+      elResultCard.classList.remove("hidden");
+
+      const correctCount = userResults.filter((r) => r.isCorrect).length;
+      const total = currentQuestions.length;
+
+      elFinalScore.textContent = `${score}점`;
+      elFinalCount.textContent = `${total}문제 중 ${correctCount}문제 정답`;
+
+      if (score === 100) {
+        elResultMessage.textContent = "완벽해요! 정비례·반비례 마스터! 🏆";
+        elResultSub.textContent = "모든 핵심 개념과 함정 문제를 정확하게 해결했습니다.";
+      } else if (score >= 80) {
+        elResultMessage.textContent = "훌륭해요! 거의 다 맞혔어요! 👏";
+        elResultSub.textContent = "틀린 문제의 해설만 한 번 더 확인하면 완벽합니다.";
+      } else if (score >= 60) {
+        elResultMessage.textContent = "좋아요! 조금만 더 연습해 볼까요? 💪";
+        elResultSub.textContent = "정비례(y=ax)와 반비례(y=a/x)의 식과 그래프 성질을 다시 비교해 보세요.";
+      } else {
+        elResultMessage.textContent = "개념 복습이 필요해요! 다시 도전해 봐요! 📚";
+        elResultSub.textContent = "각 문항의 해설을 차근차근 읽어 본 뒤 다시 풀기를 눌러 보세요.";
+      }
+
+      elSummaryList.innerHTML = "";
+      userResults.forEach((res) => {
+        const item = document.createElement("div");
+        item.className = "summary-item";
+        item.innerHTML = `
+          <div class="summary-item-top">
+            <span>문제 ${res.questionNumber} (${res.topic.split("·")[1].trim()})</span>
+            <span class="status-badge ${res.isCorrect ? "pass" : "fail"}">
+              ${res.isCorrect ? "정답 (+20점)" : "오답"}
+            </span>
+          </div>
+          <div class="summary-q">${res.question}</div>
+        `;
+        elSummaryList.appendChild(item);
+      });
+
+      renderMath(elResultCard);
+    }
+
+    elNextBtn.addEventListener("click", () => {
+      if (currentIndex < currentQuestions.length - 1) {
+        currentIndex++;
+        loadQuestion();
+      } else {
+        showResults();
+      }
+    });
+
+    elRestartBtn.addEventListener("click", initQuiz);
+
+    document.addEventListener("DOMContentLoaded", () => {
+      initQuiz();
+      // Ensure KaTeX renders once deferred scripts finish loading
+      window.addEventListener("load", () => {
+        renderMath(document.body);
+      });
+    });
+  </script>
+</body>
+</html>
